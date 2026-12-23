@@ -1,4 +1,4 @@
-:HL["/teenfinance/_next/static/chunks/3ftep420g36_a.css","style"]
+:HL["/teenfinance/_next/static/chunks/0kymixjds5wtc.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"section","t":"d","k":"challenges","s":[]},"h":96,"c":"$Q2"}]]
-0:{"b":"PgYH9eYHg2GlYgv4H7htk","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"DgN0AV_minFljTo6GhETQ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

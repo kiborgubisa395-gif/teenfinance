@@ -3,6 +3,10 @@ import type { Language } from "./model";
 export type Text = readonly [string, string, string];
 export const tr = (v: Text, lang: Language) => v[lang === "ru" ? 0 : lang === "uz" ? 1 : 2];
 export const words = {
+  videoLesson: ["Видеоурок", "Video dars", "Video lesson"],
+  videoSilent: ["Анимированное объяснение без озвучки", "Ovozsiz animatsion tushuntirish", "Animated explanation without narration"],
+  videoCaptions: ["Субтитры", "Subtitrlar", "Captions"],
+  videoFallback: ["Открыть видео", "Videoni ochish", "Open video"],
   aboutPlatform: ["О TeenFinance", "TeenFinance haqida", "About TeenFinance"],
   platformDescription: ["TeenFinance помогает подросткам 10–14 лет изучать бюджет, накопления и финансовую грамотность через уроки и виртуальные деньги.", "TeenFinance 10–14 yoshli o‘smirlarga darslar va virtual mablag‘lar orqali budjet, jamg‘arma va moliyaviy savodxonlikni o‘rganishga yordam beradi.", "TeenFinance helps learners aged 10–14 explore budgeting, saving and financial literacy through lessons and virtual money."],
   flow: ["Доходы и расходы", "Daromad va xarajatlar", "Income and expenses"],

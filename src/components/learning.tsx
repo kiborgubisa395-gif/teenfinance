@@ -32,13 +32,25 @@ function Quiz({ lesson, daily = false, day = "" }: { lesson: Lesson; daily?: boo
   </Card>;
 }
 function LessonCard({ lesson }: { lesson: Lesson }) {
-  const { s, t, text, write } = useWorkspace();
+  const { s, t, text, write, lang } = useWorkspace();
   const [open, setOpen] = useState(false);
   const done = s.lessons.includes(lesson.id);
-  return <Card><h2 className="text-xl font-bold">{text(lesson.title)}</h2>
+  const videoPath = (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/lesson-videos/" + lesson.id + "-" + lang;
+  return <Card className={open ? "md:col-span-2" : ""}><h2 className="text-xl font-bold">{text(lesson.title)}</h2>
     {done && <p className="mt-2 text-sm font-semibold text-emerald-700">{t("completed")} · +20 XP</p>}
     <button className={secondary + " mt-4"} onClick={() => setOpen(!open)} aria-expanded={open}>{open ? t("menu") : t("start")}</button>
-    {open && <div className="mt-4 space-y-4"><p className="leading-relaxed text-slate-700">{text(lesson.body)}</p>
+    {open && <div className="mt-4 space-y-4">
+      <div className="max-w-3xl space-y-2">
+        <h3 className="font-semibold">{t("videoLesson")}</h3>
+        <p className="text-sm text-slate-500">{t("videoSilent")}</p>
+        <video key={lang} className="aspect-video w-full rounded-2xl bg-slate-900" controls playsInline
+          preload="none" poster={videoPath + ".webp"} src={videoPath + ".mp4"}
+          aria-label={t("videoLesson") + ": " + text(lesson.title)}>
+          <track kind="captions" src={videoPath + ".vtt"} srcLang={lang} label={t("videoCaptions")} />
+          <a href={videoPath + ".mp4"}>{t("videoFallback")}</a>
+        </video>
+      </div>
+      <p className="leading-relaxed text-slate-700">{text(lesson.body)}</p>
       <button className={button} disabled={done} onClick={() => {
         if (!done) write({ ...s, lessons: [...s.lessons, lesson.id] });
       }}>{done ? t("completed") : t("complete")}</button></div>}
