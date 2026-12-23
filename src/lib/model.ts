@@ -10,6 +10,26 @@ export type State = {
   version: 2; transactions: Transaction[]; goals: Goal[];
   profile: { name: string; avatar: string; language: Language };
   lessons: string[]; quizzes: string[]; daily: string[];
+  explore?: {
+    lessons: Record<string, { started: boolean; explored: boolean; complete: boolean }>;
+    recent: string[];
+  };
+  tech?: {
+    lessons: Record<string, { started: boolean; exercise: boolean; answer?: number; complete: boolean }>;
+    recent: string[];
+    projects: Record<string, number[]>;
+  };
+  careerChecklist?: string[];
+  careerAnswers?: number[];
+  careerRegion?: "any" | "uz" | "abroad";
+  savedUniversities?: string[];
+  savedScholarships?: string[];
+  recentUniversities?: string[];
+  careerPlan?: {
+    countries: string[]; major: string; year: string; grade: string;
+    english: string; aid: boolean; languageExam: boolean; sat: boolean; completed: string[];
+  };
+  examProgress?: string[];
 };
 export const sections: Section[] = ["dashboard", "wallet", "transactions", "goals", "academy", "challenges", "analytics", "profile"];
 export const storageKey = "teenfinance-platform-v2";
