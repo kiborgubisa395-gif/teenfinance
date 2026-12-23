@@ -20,26 +20,26 @@ export default function Workspace({ section }: { section: Section }) {
   const View = views[section];
   useEffect(() => { document.documentElement.lang = s.profile.language; }, [s.profile.language]);
   return <Context.Provider value={ctx}>
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-sky-50 text-slate-900">
-      <aside className="sidebar border-b border-slate-200 bg-white lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 lg:border-r lg:border-b-0">
+    <div className="workspace-shell min-h-screen text-slate-900">
+      <aside className="sidebar border-b lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 lg:border-r lg:border-b-0">
         <div className="flex items-center gap-3 px-5 py-5">
           <div className="brand-mark grid h-11 w-11 place-items-center rounded-2xl bg-emerald-500 text-2xl font-bold text-white">↗</div>
-          <div><div className="text-xl font-bold tracking-tight">TeenFinance</div><div className="text-xs text-slate-500">{ctx.t("subtitle")}</div></div>
+          <div><div className="text-xl font-bold tracking-tight text-white">TeenFinance</div><div className="text-xs text-slate-300">{ctx.t("subtitle")}</div></div>
         </div>
         <nav aria-label={ctx.t("menu")} className="flex gap-2 overflow-x-auto px-3 pb-3 lg:flex-col lg:overflow-visible">
           {sections.map(item => <Link key={item} href={hrefFor(item)} aria-current={section === item ? "page" : undefined}
             className={"flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition " +
-              (section === item ? "bg-emerald-100 text-emerald-900" : "text-slate-600 hover:bg-slate-100")}>
+              (section === item ? "bg-emerald-300 text-emerald-950" : "text-slate-300 hover:bg-slate-800 hover:text-white")}>
             <SectionIcon section={item} />{ctx.t(item)}
           </Link>)}
         </nav>
-        <div className="hidden px-5 pt-6 text-xs text-slate-500 lg:block">{ctx.t("virtual")}</div>
+        <div className="hidden px-5 pt-6 text-xs text-slate-400 lg:block">{ctx.t("virtual")}</div>
       </aside>
       <main className="min-w-0 lg:ml-64">
         <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 md:px-8 md:py-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">{ctx.t("virtual")}</span>
-            <Link href={hrefFor("profile")} className="text-sm font-semibold text-slate-600">{s.profile.avatar} {s.profile.name || ctx.t("profile")}</Link>
+            <Link href={hrefFor("profile")} className="rounded-full bg-white/70 px-3 py-1.5 text-sm font-semibold text-slate-800">{s.profile.avatar} {s.profile.name || ctx.t("profile")}</Link>
           </div>
           {(notice || hasStorageError()) && <div role="alert" className="flex justify-between gap-3 rounded-xl bg-red-50 p-3 text-red-800">
             <span>{ctx.t(notice || "storageError")}</span><button onClick={() => setNotice(null)} aria-label={ctx.t("cancel")}>×</button>
