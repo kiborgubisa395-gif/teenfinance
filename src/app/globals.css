@@ -20,3 +20,56 @@ button:disabled { cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+.finance-hero {
+  background: radial-gradient(ellipse at 90% 12%, #145c52 0%, transparent 48%),
+    linear-gradient(125deg, #102437, #102e36 58%, #103f39);
+  border: 1px solid #24594f;
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(#a7f3d014 1px, transparent 1px),
+    linear-gradient(90deg, #a7f3d014 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(90deg, transparent 8%, black 100%);
+}
+.hero-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6ee7b7;
+  box-shadow: 0 0 10px #6ee7b7;
+}
+.hero-link, .sidebar a, button, .finance-card {
+  transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease, color 200ms ease;
+}
+.hero-link:hover { transform: translateY(-2px); box-shadow: 0 8px 22px #34d39940; }
+.finance-card { box-shadow: 0 2px 6px #0f172a08, 0 12px 28px #0f172a05; }
+.sidebar { box-shadow: 5px 0 30px #0f172a08; }
+.brand-mark { box-shadow: 0 5px 14px #05966935; }
+.progress-fill { transition: width 600ms cubic-bezier(.2,.8,.2,1); }
+.page-enter { animation: page-enter 360ms ease-out both; }
+.wallet-float { animation: wallet-float 5s ease-in-out infinite; }
+.coin-float { animation: coin-float 4s ease-in-out infinite; }
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes wallet-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes coin-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .finance-card:hover { box-shadow: 0 4px 12px #0f172a0c, 0 16px 30px #0f172a0a; }
+  .sidebar a:hover { transform: translateX(2px); }
+  button:not(:disabled):active { transform: scale(.98); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .wallet-float, .coin-float { animation: none; }
+}

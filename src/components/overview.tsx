@@ -4,20 +4,24 @@ import { balance, level, savedFor, xp, type Transaction } from "@/lib/model";
 import { categoryLabel } from "@/lib/categories";
 import { Bar, Card, Empty, Title, secondary, useWorkspace } from "./ui";
 import { Recent } from "./finance";
+import { WalletIllustration } from "./visuals";
 
 const total = (items: Transaction[]) => items.reduce((n, x) => n + x.amount, 0);
 export function Dashboard() {
   const { s, t, money } = useWorkspace();
   const saved = s.goals.reduce((n, g) => n + savedFor(s, g.id), 0);
   return <>
-    <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 p-6 text-white shadow-xl md:p-10">
-      <div className="pointer-events-none absolute -right-16 -top-20 h-60 w-60 rounded-full bg-emerald-400/20 blur-3xl" />
-      <div className="relative"><p className="text-sm font-medium text-emerald-300">{t("subtitle")}</p>
-        <h1 className="mt-3 text-3xl font-bold md:text-5xl">{t("dashboard")}</h1>
-        <p className="mt-3 text-slate-300">{t("slogan")}</p>
-        <p className="mt-8 text-sm text-slate-300">{t("balance")}</p>
-        <p className="mt-2 text-3xl font-bold md:text-5xl">{money(balance(s))}</p>
-        <Link href="/wallet" className="mt-5 inline-block rounded-xl bg-white/10 px-4 py-2 font-semibold hover:bg-white/20">{t("wallet")} →</Link>
+    <section className="finance-hero relative overflow-hidden rounded-3xl p-6 text-white shadow-xl md:p-10">
+      <div className="hero-grid" aria-hidden="true" />
+      <div className="relative grid items-center gap-4 md:grid-cols-[1fr_0.75fr]">
+        <div><p className="inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-300/10 px-3 py-1.5 text-xs font-semibold text-emerald-200"><span className="hero-dot" />{t("subtitle")}</p>
+          <h1 className="mt-4 text-3xl font-bold tracking-tight md:text-5xl">{t("dashboard")}</h1>
+          <p className="mt-3 text-slate-300">{t("slogan")}</p>
+          <p className="mt-8 text-sm text-slate-300">{t("balance")}</p>
+          <p className="mt-1 text-3xl font-bold tracking-tight md:text-5xl">{money(balance(s))}</p>
+          <Link href="/wallet" className="hero-link mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-300 px-4 py-2.5 font-semibold text-emerald-950">{t("wallet")} <span aria-hidden="true">→</span></Link>
+        </div>
+        <WalletIllustration />
       </div>
     </section>
     <div className="grid gap-5 md:grid-cols-2">
