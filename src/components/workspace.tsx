@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "./site-link";
 import { useEffect, useState } from "react";
 import { sections, hasStorageError, type Section } from "@/lib/model";
 import { Context, makeWorkspace, useData } from "./ui";

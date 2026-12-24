@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "./site-link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { exploreCategories, exploreLessons, type ExploreCategory, type ExploreLesson } from "@/lib/explore-content";
 import { commit, snapshot, hasStorageError, type State } from "@/lib/model";

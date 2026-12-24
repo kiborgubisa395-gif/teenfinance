@@ -1,5 +1,5 @@
  "use client";
-import Link from "next/link";
+import Link from "./site-link";
 import { balance, level, savedFor, xp, type Transaction } from "@/lib/model";
 import { categoryLabel } from "@/lib/categories";
 import { Bar, Card, Empty, Title, secondary, useWorkspace } from "./ui";

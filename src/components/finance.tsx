@@ -1,6 +1,6 @@
  "use client";
 import { useState } from "react";
-import Link from "next/link";
+import Link from "./site-link";
 import { balance, id, positive, savedFor, today, type Goal, type Transaction, type State } from "@/lib/model";
 import { categories, categoryLabel } from "@/lib/categories";
 import { Bar, Card, Empty, Field, NumberInput, Title, button, secondary, input, useWorkspace } from "./ui";

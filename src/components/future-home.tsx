@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "./site-link";
 import { useEffect } from "react";
 import { commit, type Language } from "@/lib/model";
 import { tr, type Text } from "@/lib/i18n";

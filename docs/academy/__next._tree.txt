@@ -2,4 +2,4 @@
 :HL["/teenfinance/_next/static/css/156c6951be14f2b8.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"section","t":"d","k":"academy","s":["_not-found","_global-error","about","explore","favicon.ico","finance"]},"h":96,"c":"$Q2"}]]
-0:{"b":"okupC8nQfRpciAikiH7tG","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"AsDAxV6pZDG8wpCWPansP","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
